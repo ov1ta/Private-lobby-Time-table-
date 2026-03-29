@@ -1,0 +1,42 @@
+<script>
+  // ND2 timetable data (same as before)
+  const timetableND2 = [
+    { course: "STA 213", day: "Monday", start: "10:00", end: "12:00" },
+    { course: "STA 213P", day: "Monday", start: "14:00", end: "16:00" },
+    { course: "STA 211", day: "Tuesday", start: "09:00", end: "11:00" },
+    { course: "STA 212", day: "Tuesday", start: "11:00", end: "13:00" },
+    { course: "STA 214", day: "Tuesday", start: "13:00", end: "15:00" },
+    { course: "GNS 201", day: "Tuesday", start: "15:00", end: "17:00" },
+    { course: "STA 214P", day: "Wednesday", start: "08:00", end: "10:00" },
+    { course: "EED 216", day: "Wednesday", start: "10:00", end: "12:00" },
+    { course: "MTH 212", day: "Wednesday", start: "13:00", end: "15:00" },
+    { course: "STA 211P", day: "Wednesday", start: "15:00", end: "17:00" },
+    { course: "COM 215", day: "Thursday", start: "08:00", end: "10:00" },
+    { course: "STA 212P", day: "Thursday", start: "14:00", end: "17:00" },
+    { course: "MTH 213", day: "Friday", start: "10:00", end: "12:00" }
+  ];
+
+  // Check every minute for reminders
+  function checkReminders() {
+    const now = new Date();
+    const day = now.toLocaleDateString('en-US', { weekday: 'long' });
+    const time = now.toTimeString().slice(0,5);
+
+    timetableND2.forEach(c => {
+      if (c.day === day) {
+        // Calculate reminder time (10 minutes before start)
+        const [h, m] = c.start.split(":").map(Number);
+        const reminder = new Date(now);
+        reminder.setHours(h, m - 10, 0, 0);
+
+        const reminderTime = reminder.toTimeString().slice(0,5);
+
+        if (time === reminderTime) {
+          alert(`Reminder: ${c.course} starts at ${c.start}`);
+        }
+      }
+    });
+  }
+
+  setInterval(checkReminders, 60000); // check every minute
+</script>
